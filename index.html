@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEON TETRIS - Premium Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="A gorgeous, premium, neon-themed Tetris arcade built with HTML5, CSS and JavaScript. Dynamic effects, sound synthesis, and high-performance gameplay.">
+</head>
+<body>
+  <div class="game-container">
+    <header>
+      <h1>Neon Tetris</h1>
+      <p class="subtitle">Premium Arcade Experience</p>
+    </header>
+
+    <div class="layout">
+      <!-- Left Sidebar: Hold & Controls -->
+      <aside class="panel panel-left" id="leftPanel">
+        <div class="hold-section">
+          <h2 class="panel-title">HOLD</h2>
+          <canvas id="holdCanvas" width="100" height="100" class="preview-canvas"></canvas>
+        </div>
+
+        <div class="keyboard-hints">
+          <h2 class="panel-title">CONTROLS</h2>
+          <div class="key-hint"><span>Move Left</span><span class="key-cap">←</span></div>
+          <div class="key-hint"><span>Move Right</span><span class="key-cap">→</span></div>
+          <div class="key-hint"><span>Soft Drop</span><span class="key-cap">↓</span></div>
+          <div class="key-hint"><span>Rotate</span><span class="key-cap">↑</span></div>
+          <div class="key-hint"><span>Hard Drop</span><span class="key-cap">Space</span></div>
+          <div class="key-hint"><span>Hold Block</span><span class="key-cap">Shift / C</span></div>
+          <div class="key-hint"><span>Pause Game</span><span class="key-cap">Esc / P</span></div>
+        </div>
+
+        <button class="btn" id="toggleSound">SOUND ON</button>
+      </aside>
+
+      <!-- Center: Main Playing Board -->
+      <main class="board-container" id="boardWrapper">
+        <canvas id="gameBoard" width="300" height="600"></canvas>
+
+        <!-- Start Overlay -->
+        <div class="overlay active" id="startOverlay">
+          <h2>NEON TETRIS</h2>
+          <p class="subtitle">Press play to start the synth game</p>
+          <button class="btn" id="btnStart">PLAY GAME</button>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div class="overlay" id="pauseOverlay">
+          <h2>GAME PAUSED</h2>
+          <p class="subtitle">Take a breath, clear your mind</p>
+          <button class="btn" id="btnResume">RESUME</button>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div class="overlay" id="gameOverOverlay">
+          <h2>GAME OVER</h2>
+          <p class="subtitle">Final Score: <span id="finalScore">0</span></p>
+          <button class="btn" id="btnRestart">PLAY AGAIN</button>
+        </div>
+      </main>
+
+      <!-- Right Sidebar: Stats & Next Queue -->
+      <aside class="panel panel-right" id="rightPanel">
+        <div class="stats-section">
+          <h2 class="panel-title">STATS</h2>
+          <div class="stat-box" style="margin-top: 0.5rem;">
+            <div class="stat-label">HIGH SCORE</div>
+            <div class="stat-value" id="highScore">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">SCORE</div>
+            <div class="stat-value" id="score">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">LEVEL</div>
+            <div class="stat-value" id="level">1</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">LINES</div>
+            <div class="stat-value" id="lines">0</div>
+          </div>
+        </div>
+
+        <div class="next-section">
+          <h2 class="panel-title">NEXT</h2>
+          <canvas id="nextCanvas" width="100" height="240" class="preview-canvas"></canvas>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Mobile Virtual Controls -->
+    <div class="mobile-controls">
+      <button class="mobile-btn" id="m-hold">HOLD</button>
+      <button class="mobile-btn" id="m-rotate">ROTATE</button>
+      <button class="mobile-btn" id="m-hard">HARD</button>
+      <button class="mobile-btn" id="m-left">←</button>
+      <button class="mobile-btn" id="m-down">↓</button>
+      <button class="mobile-btn" id="m-right">→</button>
+    </div>
+  </div>
+
+  <script src="tetris.js"></script>
+</body>
+</html>
